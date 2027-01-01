@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { HEXAGRAMS, TRIGRAMS, getHexagramByNumber } from '../data';
 import {
   analyzeTrinhDi,
+  buildAiPrompt,
   buildFullReading,
+  buildPlainSummary,
   createCastLineFromSum,
   getMutualBinary,
   resolveHexagrams,
@@ -220,5 +222,23 @@ describe('Tầng 2 (Vương Bật) & Tầng 3 (Trình Di)', () => {
     const h1 = analyzeTrinhDi(can, 'ban_quai', 1);
     expect(h1.tuongUng.hasResonance).toBe(false);
     expect(h1.lienKe.below).toBeNull();
+  });
+
+  it('tạo tóm tắt đời thường (4 thẻ thế đứng) và Prompt hỏi AI đầy đủ cho người mới', () => {
+    const reading = buildFullReading(makeLines([9, 7, 7, 7, 7, 7]));
+    const summary = buildPlainSummary(reading);
+    expect(summary.stanceCards).toHaveLength(4);
+    expect(summary.situationTitle).toContain('Thuần Càn');
+    expect(summary.trajectoryTitle).toContain('Thiên Phong Cấu');
+
+    const prompt = buildAiPrompt({
+      question: 'Tôi có nên chuyển việc năm nay không?',
+      reading,
+      note: 'Đang phân vân giữa ổn định và thử thách mới.',
+    });
+    expect(prompt).toContain('Tôi có nên chuyển việc năm nay không?');
+    expect(prompt).toContain('Thuần Càn');
+    expect(prompt).toContain('Thiên Phong Cấu');
+    expect(prompt).toContain('3 việc cụ thể NÊN LÀM');
   });
 });

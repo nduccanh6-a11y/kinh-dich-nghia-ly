@@ -5,3 +5,4 @@ export * from './vuongBat';
 export * from './trinhDi';
 export * from './reading';
 export * from './markdownExport';
+export * from './plainSummary';

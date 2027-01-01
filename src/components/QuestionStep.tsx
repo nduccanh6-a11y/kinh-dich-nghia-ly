@@ -4,6 +4,7 @@ interface QuestionStepProps {
   question: string;
   onChangeQuestion: (value: string) => void;
   onStartMode: (mode: 'coins' | 'manual') => void;
+  onOpenGuide: () => void;
 }
 
 const SAMPLE_QUESTIONS = [
@@ -17,6 +18,7 @@ export function QuestionStep({
   question,
   onChangeQuestion,
   onStartMode,
+  onOpenGuide,
 }: QuestionStepProps) {
   return (
     <div className="mx-auto max-w-3xl space-y-8 animate-fade-up">
@@ -37,6 +39,16 @@ export function QuestionStep({
           đoán định số mệnh mù quáng, mà là tấm gương soi chiếu thời thế, vị thế và
           đạo lý hành xử của người quân tử.
         </p>
+        <div className="pt-1">
+          <button
+            type="button"
+            onClick={onOpenGuide}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#B45309]/35 bg-[#FFFBEB] px-4 py-1.5 text-xs font-medium text-[#92400E] transition-colors hover:border-[#B45309] hover:bg-[#FEF3C7]"
+          >
+            <HelpCircle className="h-3.5 w-3.5" />
+            <span>Mới làm quen Kinh Dịch? Xem cẩm nang đọc quẻ trong 2 phút</span>
+          </button>
+        </div>
       </section>
 
       {/* Main Question Card */}

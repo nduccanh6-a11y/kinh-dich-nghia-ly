@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { BeginnerGuideModal } from './components/BeginnerGuideModal';
 import { CastingStep } from './components/CastingStep';
 import { Header, type ActiveTab } from './components/Header';
 import { HexagramLibrary } from './components/HexagramLibrary';
@@ -20,6 +21,7 @@ export function App() {
   const [question, setQuestion] = useState('');
   const [castMode, setCastMode] = useState<'coins' | 'manual'>('coins');
   const [currentRecordId, setCurrentRecordId] = useState<string | null>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
 
   const currentRecord = useMemo(
     () => history.find((item) => item.id === currentRecordId) ?? null,
@@ -78,6 +80,7 @@ export function App() {
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
         historyCount={history.length}
+        onOpenGuide={() => setGuideOpen(true)}
       />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
@@ -88,6 +91,7 @@ export function App() {
                 question={question}
                 onChangeQuestion={setQuestion}
                 onStartMode={handleStartMode}
+                onOpenGuide={() => setGuideOpen(true)}
               />
             )}
 
@@ -108,6 +112,7 @@ export function App() {
                 note={currentRecord.note}
                 onChangeNote={(note) => updateNote(currentRecord.id, note)}
                 onNewCasting={handleNewCasting}
+                onOpenGuide={() => setGuideOpen(true)}
               />
             )}
           </>
@@ -148,6 +153,11 @@ export function App() {
           </p>
         </div>
       </footer>
+
+      <BeginnerGuideModal
+        open={guideOpen}
+        onClose={() => setGuideOpen(false)}
+      />
     </div>
   );
 }

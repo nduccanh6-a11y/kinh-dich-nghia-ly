@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Noto Serif", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-paper: #F8F5F0;
+  --color-paper-card: #FFFDF9;
+  --color-paper-subtle: #F2ECE2;
+  --color-paper-border: #E5DDD0;
+  --color-ink: #1C1917;
+  --color-ink-muted: #57534E;
+  --color-cinnabar: #991B1B;
+  --color-bronze: #B45309;
+  --color-jade: #1E4D40;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-classical {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle rice paper texture */
+.paper-texture {
+  background-color: #F8F5F0;
+  background-image:
+    radial-gradient(rgba(120, 100, 75, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(153, 27, 27, 0.02) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Traditional cinnabar seal look */
+.seal-stamp {
+  border: 1.5px solid #991B1B;
+  color: #991B1B;
+  background-color: rgba(153, 27, 27, 0.04);
+  font-family: var(--font-serif);
+  letter-spacing: 0.04em;
+}
+
+/* Coin toss 3D animation */
+@keyframes coinToss {
+  0% {
+    transform: translateY(0) rotateY(0deg) rotateX(0deg) scale(1);
+  }
+  30% {
+    transform: translateY(-28px) rotateY(360deg) rotateX(140deg) scale(1.08);
+  }
+  65% {
+    transform: translateY(-10px) rotateY(720deg) rotateX(300deg) scale(1.03);
+  }
+  100% {
+    transform: translateY(0) rotateY(1080deg) rotateX(360deg) scale(1);
+  }
+}
+
+.animate-coin-toss {
+  animation: coinToss 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.35s ease-out both;
+}
